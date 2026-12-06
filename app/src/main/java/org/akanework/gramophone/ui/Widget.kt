@@ -23,6 +23,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -30,11 +31,13 @@ import android.os.Looper
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.util.TypedValue
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.preference.PreferenceManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -59,9 +62,19 @@ class LyricWidgetProvider : AppWidgetProvider() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
         )
         for (appWidgetId in appWidgetIds) {
+            val useGlass = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("glass_widget", false)
             val views =
                 RemoteViews(context.packageName, R.layout.lyric_widget).apply {
                     setPendingIntentTemplate(R.id.list_view, seekPi)
+                    if (useGlass) {
+                        setInt(android.R.id.background, "setBackgroundResource", R.drawable.lyric_widget_glass_bg)
+                    } else {
+                        val themeContext = ContextThemeWrapper(context, R.style.Theme_Gramophone)
+                        val typedValue = TypedValue()
+                        themeContext.theme.resolveAttribute(com.google.android.material.R.attr.colorSurface, typedValue, true)
+                        val surfaceColor = if (typedValue.resourceId != 0) ContextCompat.getColor(themeContext, typedValue.resourceId) else typedValue.data
+                        setInt(android.R.id.background, "setBackgroundColor", surfaceColor)
+                    }
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         val factory = LyricRemoteViewsFactory(context, appWidgetId)
                         setRemoteAdapter(
@@ -198,8 +211,9 @@ private class LyricRemoteViewsFactory(private val context: Context, private val 
     }
 
     private val themeContext = ContextThemeWrapper(context, R.style.Theme_Gramophone)
-    private val span =
-        ForegroundColorSpan(ContextCompat.getColor(themeContext, R.color.sl_lyric_active))
+    private val useGlass = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("glass_widget", false)
+    private val activeSpanColor = if (useGlass) Color.WHITE else ContextCompat.getColor(themeContext, R.color.sl_lyric_active)
+    private val span = ForegroundColorSpan(activeSpanColor)
 
     override fun getViewAt(position: Int): RemoteViews? {
         val cPos = runBlocking {
@@ -244,6 +258,9 @@ private class LyricRemoteViewsFactory(private val context: Context, private val 
                     sb.setSpan(span, 0, hlChar, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
             }
             setTextViewText(R.id.lyric_widget_item, sb)
+            if (useGlass) {
+                setTextColor(R.id.lyric_widget_item, Color.parseColor("#B3FFFFFF"))
+            }
             if (startTs >= 0L && item?.isClickable != false)
                 setOnClickFillInIntent(R.id.lyric_widget_item, Intent().apply {
                     putExtras(Bundle().apply {

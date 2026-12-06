@@ -37,6 +37,9 @@ class AppearanceSettingsFragment : BasePreferenceFragment() {
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         when (key) {
+            "glass_widget" -> {
+                org.akanework.gramophone.ui.LyricWidgetProvider.update(requireContext())
+            }
             "theme_mode" -> {
                 when (sharedPreferences?.getString("theme_mode", "0")) {
                     "0" -> {

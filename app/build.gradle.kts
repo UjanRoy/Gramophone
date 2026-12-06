@@ -231,23 +231,7 @@ android {
         }
     }
 
-    sourceSets {
-        getByName("debug") {
-            // This does NOT remove src/debug/ source sets, hence "debug" is a superset of "userdebug"
-            // TODO it seems this broke and that caused Reflections to crash
-            java.directories += "src/userdebug/java"
-            kotlin.directories += "src/userdebug/kotlin"
-            resources.directories += "src/userdebug/resources"
-            res.directories += "src/userdebug/res"
-            assets.directories += "src/userdebug/assets"
-            aidl.directories += "src/userdebug/aidl"
-            renderscript.directories += "src/userdebug/renderscript"
-            baselineProfiles.directories += "src/userdebug/baselineProfiles"
-            jniLibs.directories += "src/userdebug/jniLibs"
-            shaders.directories += "src/userdebug/shaders"
-            mlModels.directories += "src/userdebug/mlModels"
-        }
-    }
+
 
     // https://gitlab.com/IzzyOnDroid/repo/-/issues/491
     dependenciesInfo {

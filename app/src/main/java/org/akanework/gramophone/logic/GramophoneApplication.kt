@@ -135,7 +135,6 @@ class GramophoneApplication : Application(), SingletonImageLoader.Factory,
                         else it
                     }
                     .penaltyLog()
-                    .penaltyDialog()
                     .build()
             )
             StrictMode.setVmPolicy(

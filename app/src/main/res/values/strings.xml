@@ -116,6 +116,8 @@
     <string name="crash_rtype" translatable="false">Release type</string>
     <!-- Settings category about color scheme and other visual settings. Title -->
     <string name="settings_category_appearance">Appearance</string>
+    <string name="settings_glass_widget">Glass lyrics widget</string>
+    <string name="settings_glass_widget_summary">Enable glassmorphism design for the lyrics home screen widget</string>
     <!-- Used in multiple places such as sort context menu and details UI -->
     <string name="album_artist">Album artist</string>
     <!-- Fallback if app's version isn't known -->

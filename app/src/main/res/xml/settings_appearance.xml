@@ -41,6 +41,15 @@
             android:widgetLayout="@layout/preference_switch_widget"
             app:iconSpaceReserved="false" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="glass_widget"
+            android:layout="@layout/preference_switch"
+            android:summary="@string/settings_glass_widget_summary"
+            android:title="@string/settings_glass_widget"
+            android:widgetLayout="@layout/preference_switch_widget"
+            app:iconSpaceReserved="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

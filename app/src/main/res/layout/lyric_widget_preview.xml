@@ -5,6 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
+    android:clipChildren="true"
+    android:clipToOutline="true"
     android:orientation="vertical"
     android:theme="@style/Theme.Gramophone"
     android:padding="16dp"
