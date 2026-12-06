@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/now_playing_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/now_playing_widget_bg"
+    android:clipChildren="true"
+    android:clipToOutline="true"
+    tools:ignore="UnusedAttribute">
+
+    <!-- Album Art Background -->
+    <ImageView
+        android:id="@+id/widget_album_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_default_cover"
+        android:contentDescription="@null" />
+
+    <!-- Dark Scrim Overlay for Contrast -->
+    <ImageView
+        android:id="@+id/widget_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#33000000"
+        android:contentDescription="@null" />
+
+    <!-- Top Info Row -->
+    <LinearLayout
+        android:id="@+id/top_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <!-- Title & Artist -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="Faithless the Wonder Boy" />
+
+            <TextView
+                android:id="@+id/widget_artist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#D0FFFFFF"
+                android:textSize="14sp"
+                tools:text="Radiohead" />
+        </LinearLayout>
+
+        <!-- App Badge Pill (Top Right) -->
+        <LinearLayout
+            android:id="@+id/widget_app_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/now_playing_widget_app_badge_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp">
+
+            <ImageView
+                android:id="@+id/widget_app_icon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/ic_gramophone_mono16"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/widget_app_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="@string/app_name"
+                android:textColor="#1C2B36"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Bottom Controls Row -->
+    <LinearLayout
+        android:id="@+id/bottom_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="12dp">
+
+        <!-- Controls (Prev, Progress, Next, Repeat, Shuffle) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingEnd="8dp">
+
+            <ImageView
+                android:id="@+id/btn_prev"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_skip_previous_filled"
+                android:contentDescription="@null" />
+
+            <ProgressBar
+                android:id="@+id/widget_progress_bar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:max="1000"
+                android:progressDrawable="@drawable/now_playing_widget_progress"
+                tools:progress="350" />
+
+            <ImageView
+                android:id="@+id/btn_next"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_skip_next_filled"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/btn_repeat"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/ic_repeat"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/btn_shuffle"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/ic_shuffle"
+                android:contentDescription="@null" />
+        </LinearLayout>
+
+        <!-- Big Play/Pause Button Circle (Right Side) -->
+        <RelativeLayout
+            android:id="@+id/btn_play_pause_container"
+            android:layout_width="48dp"
+            android:layout_height="48dp">
+
+            <ImageView
+                android:id="@+id/btn_play_pause_bg"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/now_playing_widget_play_bg"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/ic_play_pause"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_centerInParent="true"
+                android:src="@drawable/ic_pause_filled"
+                android:contentDescription="@null" />
+        </RelativeLayout>
+    </LinearLayout>
+</RelativeLayout>

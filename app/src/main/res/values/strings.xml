@@ -118,6 +118,7 @@
     <string name="settings_category_appearance">Appearance</string>
     <string name="settings_glass_widget">Glass lyrics widget</string>
     <string name="settings_glass_widget_summary">Enable glassmorphism design for the lyrics home screen widget</string>
+    <string name="now_playing_widget_description">Shows currently playing song with controls and album art</string>
     <!-- Used in multiple places such as sort context menu and details UI -->
     <string name="album_artist">Album artist</string>
     <!-- Fallback if app's version isn't known -->
