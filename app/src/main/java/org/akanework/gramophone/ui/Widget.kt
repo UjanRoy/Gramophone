@@ -68,12 +68,14 @@ class LyricWidgetProvider : AppWidgetProvider() {
                     setPendingIntentTemplate(R.id.list_view, seekPi)
                     if (useGlass) {
                         setInt(android.R.id.background, "setBackgroundResource", R.drawable.lyric_widget_glass_bg)
+                        setTextColor(R.id.empty_view, Color.WHITE)
                     } else {
                         val themeContext = ContextThemeWrapper(context, R.style.Theme_Gramophone)
                         val typedValue = TypedValue()
                         themeContext.theme.resolveAttribute(com.google.android.material.R.attr.colorSurface, typedValue, true)
                         val surfaceColor = if (typedValue.resourceId != 0) ContextCompat.getColor(themeContext, typedValue.resourceId) else typedValue.data
                         setInt(android.R.id.background, "setBackgroundColor", surfaceColor)
+                        setTextColor(R.id.empty_view, ContextCompat.getColor(themeContext, R.color.sl_lyric_text))
                     }
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         val factory = LyricRemoteViewsFactory(context, appWidgetId)
@@ -260,6 +262,8 @@ private class LyricRemoteViewsFactory(private val context: Context, private val 
             setTextViewText(R.id.lyric_widget_item, sb)
             if (useGlass) {
                 setTextColor(R.id.lyric_widget_item, Color.parseColor("#B3FFFFFF"))
+            } else {
+                setTextColor(R.id.lyric_widget_item, ContextCompat.getColor(themeContext, R.color.sl_lyric_text))
             }
             if (startTs >= 0L && item?.isClickable != false)
                 setOnClickFillInIntent(R.id.lyric_widget_item, Intent().apply {
