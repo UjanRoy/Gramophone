@@ -10,10 +10,12 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Bundle
+import android.util.TypedValue
 import android.widget.RemoteViews
 import androidx.core.graphics.ColorUtils
 import androidx.media3.common.Player
 import androidx.palette.graphics.Palette
+import androidx.preference.PreferenceManager
 import coil3.BitmapImage
 import coil3.imageLoader
 import coil3.request.ImageRequest
@@ -108,6 +110,21 @@ class NowPlayingWidgetProvider : AppWidgetProvider() {
             return awm.getAppWidgetIds(ComponentName(context, NowPlayingWidgetProvider::class.java)).isNotEmpty()
         }
 
+        private fun getPreferenceInt(prefs: android.content.SharedPreferences, key: String, defaultVal: Int): Int {
+            return try {
+                val value = prefs.all[key]
+                when (value) {
+                    is Int -> value
+                    is Long -> value.toInt()
+                    is Float -> value.toInt()
+                    is String -> value.toIntOrNull() ?: defaultVal
+                    else -> defaultVal
+                }
+            } catch (e: Exception) {
+                defaultVal
+            }
+        }
+
         private fun updateWidget(
             context: Context,
             appWidgetManager: AppWidgetManager,
@@ -181,6 +198,13 @@ class NowPlayingWidgetProvider : AppWidgetProvider() {
             }
             views.setTextViewText(R.id.widget_title, title)
             views.setTextViewText(R.id.widget_artist, artist)
+
+            // Text size from settings
+            val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+            val titleTextSize = getPreferenceInt(prefs, "now_playing_widget_text_size", 18).toFloat()
+            val artistTextSize = (titleTextSize - 4f).coerceAtLeast(10f)
+            views.setTextViewTextSize(R.id.widget_title, TypedValue.COMPLEX_UNIT_SP, titleTextSize)
+            views.setTextViewTextSize(R.id.widget_artist, TypedValue.COMPLEX_UNIT_SP, artistTextSize)
 
             // Play/Pause icon state
             val isPlaying = player?.isPlaying == true
