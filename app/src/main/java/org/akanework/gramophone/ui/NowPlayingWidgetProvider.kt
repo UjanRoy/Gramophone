@@ -281,40 +281,35 @@ class NowPlayingWidgetProvider : AppWidgetProvider() {
             return try {
                 val palette = Palette.from(bitmap).generate()
 
-                // Extract vibrant swatches first
-                val vibrantSwatch = palette.vibrantSwatch
-                    ?: palette.lightVibrantSwatch
-                    ?: palette.darkVibrantSwatch
-                    ?: palette.dominantSwatch
-                    ?: palette.swatches.maxByOrNull { it.population }
+                val vibrant = palette.vibrantSwatch
+                val lightVibrant = palette.lightVibrantSwatch
+                val dominant = palette.dominantSwatch
+                val muted = palette.mutedSwatch
+                val lightMuted = palette.lightMutedSwatch
 
-                val baseColor = vibrantSwatch?.rgb ?: defaultPlayBg
+                // Play Button Background: Vibrant or Dominant color
+                val playBg = vibrant?.rgb ?: dominant?.rgb ?: defaultPlayBg
+                val playIcon = Color.WHITE
 
-                // Convert base color to HSL
-                val titleHsl = FloatArray(3)
-                ColorUtils.colorToHSL(baseColor, titleHsl)
+                // Sample top-left background where title is placed
+                val sampleX = (bitmap.width * 0.1f).toInt().coerceIn(0, bitmap.width - 1)
+                val sampleY = (bitmap.height * 0.1f).toInt().coerceIn(0, bitmap.height - 1)
+                val bgSample = try { bitmap.getPixel(sampleX, sampleY) } catch (e: Exception) { Color.BLACK }
 
-                // Boost saturation so the color is always rich, vivid, and vibrant (at least 80%)
-                if (titleHsl[1] < 0.65f) {
-                    titleHsl[1] = 0.80f
+                // Soft light color candidate for title
+                val candidateTitle = lightVibrant?.rgb ?: lightMuted?.rgb ?: dominant?.bodyTextColor ?: Color.WHITE
+
+                // Check contrast ratio (WCAG >= 3.5 for readability against background)
+                val contrast = ColorUtils.calculateContrast(candidateTitle, bgSample)
+                val titleColor = if (contrast >= 3.5) {
+                    candidateTitle
+                } else {
+                    // Fallback to pure white if low contrast against background
+                    Color.WHITE
                 }
 
-                // 1. Song Title Color: Bright, vivid, highly vibrant text (75% lightness for maximum pop)
-                titleHsl[2] = 0.75f
-                val titleColor = ColorUtils.HSLToColor(titleHsl)
-
-                // 2. Artist Name Color: Soft, slightly lighter shade of the vibrant title color (88% lightness)
-                val artistHsl = titleHsl.clone()
-                artistHsl[2] = 0.88f
-                val artistColor = ColorUtils.HSLToColor(artistHsl)
-
-                // 3. Play Button Circle: Rich, vibrant saturated color (55% lightness for contrast)
-                val playBgHsl = titleHsl.clone()
-                playBgHsl[2] = 0.55f
-                val playBg = ColorUtils.HSLToColor(playBgHsl)
-
-                // 4. Play Button Triangle Icon: ALWAYS WHITE
-                val playIcon = Color.WHITE
+                // Artist Name Color: Slightly lighter shade of title color
+                val artistColor = ColorUtils.blendARGB(titleColor, Color.WHITE, 0.35f)
 
                 WidgetColors(playBg, playIcon, titleColor, artistColor)
             } catch (e: Exception) {

@@ -210,6 +210,16 @@ class GramophonePlaybackService : MediaLibraryService(), MediaSessionService.Lis
     private var controller: MediaBrowser? = null
     lateinit var qb: QueueBoard
     private val sendLyrics = Runnable { scheduleSendingLyrics(false) }
+    private val updateProgress = object : Runnable {
+        override fun run() {
+            if (controller?.isPlaying == true) {
+                if (NowPlayingWidgetProvider.hasWidget(this@GramophonePlaybackService)) {
+                    NowPlayingWidgetProvider.update(this@GramophonePlaybackService)
+                }
+                handler.postDelayed(this, 1000L)
+            }
+        }
+    }
     var lyrics: SemanticLyrics? = null
         private set
     val syncedLyrics
@@ -825,6 +835,7 @@ class GramophonePlaybackService : MediaLibraryService(), MediaSessionService.Lis
         endedWorkaroundPlayer!!.stop()
         handler.removeCallbacks(timer)
         handler.removeCallbacks(sendLyrics)
+        handler.removeCallbacks(updateProgress)
         mediaSession!!.setOptOutOfMediaButtonPlaybackResumption(controller!!.currentTimeline.isEmpty)
         proxy?.let {
             it.adapter.closeProfileProxy(BluetoothProfile.A2DP, it.a2dp)
@@ -1592,6 +1603,10 @@ class GramophonePlaybackService : MediaLibraryService(), MediaSessionService.Lis
         lastSentNotificationLyric = null
         lastSentHighlightedLyric = null
         NowPlayingWidgetProvider.update(this@GramophonePlaybackService)
+        handler.removeCallbacks(updateProgress)
+        if (controller?.isPlaying == true && NowPlayingWidgetProvider.hasWidget(this)) {
+            handler.post(updateProgress)
+        }
 
         // reshuffle queue when shuffle AND repeat all are enabled
         val player = endedWorkaroundPlayer
@@ -1648,6 +1663,10 @@ class GramophonePlaybackService : MediaLibraryService(), MediaSessionService.Lis
         scheduleSendingLyrics(false)
         lastPlayedManager.save()
         NowPlayingWidgetProvider.update(this@GramophonePlaybackService)
+        handler.removeCallbacks(updateProgress)
+        if (isPlaying && NowPlayingWidgetProvider.hasWidget(this)) {
+            handler.post(updateProgress)
+        }
     }
 
     override fun onEvents(player: Player, events: Player.Events) {

@@ -40,6 +40,9 @@ class AppearanceSettingsFragment : BasePreferenceFragment() {
             "glass_widget" -> {
                 org.akanework.gramophone.ui.LyricWidgetProvider.update(requireContext())
             }
+            "now_playing_widget_text_size" -> {
+                org.akanework.gramophone.ui.NowPlayingWidgetProvider.update(requireContext())
+            }
             "theme_mode" -> {
                 when (sharedPreferences?.getString("theme_mode", "0")) {
                     "0" -> {
