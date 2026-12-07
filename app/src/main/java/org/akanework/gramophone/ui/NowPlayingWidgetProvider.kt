@@ -112,8 +112,7 @@ class NowPlayingWidgetProvider : AppWidgetProvider() {
 
         private fun getPreferenceInt(prefs: android.content.SharedPreferences, key: String, defaultVal: Int): Int {
             return try {
-                val value = prefs.all[key]
-                when (value) {
+                when (val value = prefs.all[key]) {
                     is Int -> value
                     is Long -> value.toInt()
                     is Float -> value.toInt()
@@ -308,7 +307,6 @@ class NowPlayingWidgetProvider : AppWidgetProvider() {
                 val vibrant = palette.vibrantSwatch
                 val lightVibrant = palette.lightVibrantSwatch
                 val dominant = palette.dominantSwatch
-                val muted = palette.mutedSwatch
                 val lightMuted = palette.lightMutedSwatch
 
                 // Play Button Background: Vibrant or Dominant color
